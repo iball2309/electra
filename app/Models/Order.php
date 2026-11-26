@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class Order extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'order_number',
+        'total_amount',
+        'status',
+        'shipping_address',
+        'payment_method',
+    ];
+
+    // Pesanan dimiliki oleh satu pembeli
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // Pesanan memiliki banyak item
+    public function items()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+}
