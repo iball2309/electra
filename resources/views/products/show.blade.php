@@ -321,6 +321,7 @@
     <footer>
         <div class="container">
             &copy; {{ date('Y') }} ELECTRA. All Rights Reserved.
+            {{-- apakek --}}
         </div>
     </footer>
 
